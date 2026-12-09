@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
@@ -8,6 +9,9 @@ using Mopups.PreBaked.Interfaces;
 
 namespace Mopups.PreBaked.AbstractClasses
 {
+	// Derived view models are populated by property name via GetType().GetProperty(...),
+	// so their public properties must be preserved when trimming.
+	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties)]
 	public abstract class PopupViewModel<TReturnable> : BasePopupViewModel, IPopupViewModel<TReturnable>
 	{
 		/// <summary>
@@ -134,7 +138,7 @@ namespace Mopups.PreBaked.AbstractClasses
 		/// </summary>
 		/// <typeparam name="TViewModel"> Viwemodel Type you wish to iterate over</typeparam>
 		/// <returns></returns>
-		protected virtual Dictionary<string, (object property, Type propertyType)> PullViewModelProperties<TViewModel>() where TViewModel : BasePopupViewModel
+		protected virtual Dictionary<string, (object property, Type propertyType)> PullViewModelProperties<[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties)] TViewModel>() where TViewModel : BasePopupViewModel
 		{
 			var propertyDictionary = new Dictionary<string, (object property, Type propertyType)>();
 			PropertyInfo[] properties = typeof(TViewModel).GetProperties();
