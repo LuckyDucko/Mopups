@@ -9,8 +9,6 @@ using Mopups.PreBaked.Interfaces;
 
 namespace Mopups.PreBaked.AbstractClasses
 {
-	// Derived view models are populated by property name via GetType().GetProperty(...),
-	// so their public properties must be preserved when trimming.
 	[DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties)]
 	public abstract class PopupViewModel<TReturnable> : BasePopupViewModel, IPopupViewModel<TReturnable>
 	{
